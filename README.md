@@ -35,20 +35,13 @@ scripts/validate.py    # проверка данных
 
 ## Деплой
 
-Workflow `.github/workflows/deploy.yml`:
+Сайт публикуется **GitHub Pages с ветки `main`** (корень репозитория).
 
-1. На каждый PR и push валидирует `doctors.json`
-2. На push в `main` публикует статику на GitHub Pages
-
-### Первый запуск (обязательно один раз)
-
-Откройте [Settings → Pages](https://github.com/mamedzavr/doctors_map/settings/pages):
-
-1. **Build and deployment → Source** → `GitHub Actions`
-2. Затем Actions → последний workflow на `main` → **Re-run failed jobs**  
-   (или сделайте пустой commit / merge в `main`)
+Workflow `.github/workflows/deploy.yml` на каждый PR/push только валидирует `data/doctors.json`.
 
 Сайт: https://mamedzavr.github.io/doctors_map/
+
+Если Pages вдруг выключится: [Settings → Pages](https://github.com/mamedzavr/doctors_map/settings/pages) → Source: `Deploy from a branch` → `main` / `(root)`.
 
 ## Дисклеймер
 
