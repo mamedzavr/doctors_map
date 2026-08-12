@@ -2,7 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
       content="Интерактивная карта русскоязычных врачей в Салониках. Поиск, фильтры и открытый вклад через GitHub."
@@ -36,11 +36,16 @@
   <body>
     <div class="app">
       <aside class="panel" id="panel">
-        <button type="button" class="peek" id="panel-peek" aria-expanded="false">
+        <button type="button" class="peek" id="panel-peek" aria-expanded="false" aria-controls="panel-body">
           <span class="peek__bar" aria-hidden="true"></span>
-          <span class="peek__title">Список врачей</span>
-          <span class="peek__count" id="peek-count">0 врачей</span>
+          <span class="peek__copy">
+            <span class="peek__title">Список врачей</span>
+            <span class="peek__count" id="peek-count">0 врачей</span>
+          </span>
+          <span class="peek__chevron" aria-hidden="true"></span>
         </button>
+
+        <div class="panel__body" id="panel-body">
 
         <header class="brand">
           <p class="brand__city">Θεσσαλονίκη · Салоники</p>
@@ -83,6 +88,7 @@
             >GitHub</a
           >
         </footer>
+        </div>
       </aside>
 
       <main class="map-pane">

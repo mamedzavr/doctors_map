@@ -106,11 +106,14 @@ export function initMap(container) {
 
   map.addLayer(cluster);
   window.addEventListener("resize", invalidateMap);
+  window.matchMedia("(max-width: 860px)").addEventListener("change", invalidateMap);
   return map;
 }
 
 export function invalidateMap() {
-  requestAnimationFrame(() => map?.invalidateSize());
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => map?.invalidateSize());
+  });
 }
 
 function rebuild(doctors) {

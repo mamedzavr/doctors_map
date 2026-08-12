@@ -175,6 +175,8 @@ function renderFilters() {
 function syncPanel() {
   els.panel.classList.toggle("is-open", state.panelOpen);
   els.peek?.setAttribute("aria-expanded", String(state.panelOpen));
+  const title = els.peek?.querySelector(".peek__title");
+  if (title) title.textContent = state.panelOpen ? "Свернуть список" : "Список врачей";
   invalidateMap();
 }
 
