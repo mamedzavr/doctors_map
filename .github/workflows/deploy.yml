@@ -28,7 +28,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install validator
-        run: pip install jsonschema
+        run: pip install -r requirements.txt
 
       - name: Validate doctors dataset
         run: python3 scripts/validate.py
@@ -47,7 +47,7 @@ jobs:
       - name: Prepare site artifact
         run: |
           mkdir -p _site
-          cp index.html _site/
+          cp index.html favicon.svg _site/
           cp -r css js data _site/
           touch _site/.nojekyll
 

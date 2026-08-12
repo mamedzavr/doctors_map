@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate doctors dataset against schema and contribution rules."""
+"""Validate the doctors dataset against schema and contribution rules."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def main() -> None:
     try:
         import jsonschema
     except ImportError:
-        fail("jsonschema is required. Install with: pip install jsonschema")
+        fail("jsonschema is required. Install with: pip install -r requirements.txt")
 
     doctors_doc = load_json(DOCTORS_PATH)
     specialties = load_json(SPECIALTIES_PATH)
@@ -43,7 +43,7 @@ def main() -> None:
             format_checker=jsonschema.Draft202012Validator.FORMAT_CHECKER,
         )
     except jsonschema.ValidationError as exc:
-        path = "/".join(str(p) for p in exc.absolute_path) or "(root)"
+        path = "/".join(str(part) for part in exc.absolute_path) or "(root)"
         fail(f"schema validation failed at {path}: {exc.message}")
 
     specialty_keys = set(specialties.keys())
@@ -60,7 +60,7 @@ def main() -> None:
         if specialty not in specialty_keys:
             fail(
                 f"unknown specialty '{specialty}' for '{doctor_id}'. "
-                f"Add it to data/specialties.json or use an existing key."
+                "Add it to data/specialties.json or use an existing key."
             )
 
         if "ru" not in doctor["languages"]:
