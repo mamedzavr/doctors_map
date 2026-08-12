@@ -1,0 +1,74 @@
+name: Добавить врача
+description: Предложить нового русскоязычного специалиста в Салониках
+title: "[doctor] "
+labels: ["contribution"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: ФИО врача
+      placeholder: Людмила Цакалиду
+    validations:
+      required: true
+  - type: dropdown
+    id: specialty
+    attributes:
+      label: Специальность
+      options:
+        - Терапевт
+        - Педиатр
+        - Стоматолог
+        - Гинеколог
+        - Дерматолог
+        - Хирург
+        - Челюстно-лицевой хирург
+        - Ортодонт
+        - Кардиолог
+        - Невролог
+        - Офтальмолог
+        - ЛОР
+        - Психиатр
+        - Психолог
+        - Ортопед
+        - Уролог
+        - Эндокринолог
+        - Другое
+    validations:
+      required: true
+  - type: input
+    id: languages
+    attributes:
+      label: Языки
+      description: Через запятую. Обычно ru, el
+      placeholder: ru, el
+      value: ru, el
+    validations:
+      required: true
+  - type: input
+    id: address
+    attributes:
+      label: Адрес
+      placeholder: Μητροπόλεως 82, Κέντρο
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Телефон
+      placeholder: +30 2310 000 000
+  - type: input
+    id: website
+    attributes:
+      label: Сайт
+      placeholder: https://
+  - type: input
+    id: source
+    attributes:
+      label: Источник
+      description: Публичная страница, каталог или как узнали
+      placeholder: https://
+  - type: textarea
+    id: notes
+    attributes:
+      label: Заметки
+      placeholder: Часы приёма, уточнения по языку, этаж и т.п.
