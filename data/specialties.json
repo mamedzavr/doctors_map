@@ -1,0 +1,92 @@
+{
+  "general": {
+    "label_ru": "Терапевт",
+    "label_en": "General practitioner",
+    "color": "#1F6F8B"
+  },
+  "pediatrician": {
+    "label_ru": "Педиатр",
+    "label_en": "Pediatrician",
+    "color": "#2A9D8F"
+  },
+  "dentist": {
+    "label_ru": "Стоматолог",
+    "label_en": "Dentist",
+    "color": "#E76F51"
+  },
+  "gynecologist": {
+    "label_ru": "Гинеколог",
+    "label_en": "Gynecologist",
+    "color": "#C44569"
+  },
+  "dermatologist": {
+    "label_ru": "Дерматолог",
+    "label_en": "Dermatologist",
+    "color": "#7B68A6"
+  },
+  "surgeon": {
+    "label_ru": "Хирург",
+    "label_en": "Surgeon",
+    "color": "#B5651D"
+  },
+  "oral_surgeon": {
+    "label_ru": "Челюстно-лицевой хирург",
+    "label_en": "Oral & maxillofacial surgeon",
+    "color": "#D4A017"
+  },
+  "orthodontist": {
+    "label_ru": "Ортодонт",
+    "label_en": "Orthodontist",
+    "color": "#3D85C6"
+  },
+  "cardiologist": {
+    "label_ru": "Кардиолог",
+    "label_en": "Cardiologist",
+    "color": "#C0392B"
+  },
+  "neurologist": {
+    "label_ru": "Невролог",
+    "label_en": "Neurologist",
+    "color": "#5B6B8C"
+  },
+  "ophthalmologist": {
+    "label_ru": "Офтальмолог",
+    "label_en": "Ophthalmologist",
+    "color": "#16A085"
+  },
+  "ent": {
+    "label_ru": "ЛОР",
+    "label_en": "ENT",
+    "color": "#8E6B4A"
+  },
+  "psychiatrist": {
+    "label_ru": "Психиатр",
+    "label_en": "Psychiatrist",
+    "color": "#6C5B7B"
+  },
+  "psychologist": {
+    "label_ru": "Психолог",
+    "label_en": "Psychologist",
+    "color": "#9B7EBD"
+  },
+  "orthopedist": {
+    "label_ru": "Ортопед",
+    "label_en": "Orthopedist",
+    "color": "#4A7C59"
+  },
+  "urologist": {
+    "label_ru": "Уролог",
+    "label_en": "Urologist",
+    "color": "#2E86AB"
+  },
+  "endocrinologist": {
+    "label_ru": "Эндокринолог",
+    "label_en": "Endocrinologist",
+    "color": "#A0522D"
+  },
+  "other": {
+    "label_ru": "Другое",
+    "label_en": "Other",
+    "color": "#6B7280"
+  }
+}
