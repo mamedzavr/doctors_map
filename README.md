@@ -1,15 +1,16 @@
 # Врачи Салоник
 
-Интерактивная карта русскоязычных (и говорящих по-русски) врачей в Салониках.
+Открытый каталог русскоязычных (и говорящих по-русски) врачей в Салониках.
 
-Данные хранятся в простом JSON — любой может добавить специалиста через Pull Request. После мержа сайт автоматически публикуется GitHub Actions на GitHub Pages.
+Данные лежат в JSON — новую запись можно добавить через pull request. После мержа в `main` GitHub Actions публикует статику на GitHub Pages.
 
 ## Возможности
 
-- Карта Leaflet + список врачей
-- Фильтры по специальности и поиск
-- Открытый вклад: правка `data/doctors.json`
-- CI-валидация схемы перед деплоем
+- Карта Leaflet с кластеризацией маркеров
+- Список, поиск, фильтры по специальности и языку
+- Ссылка с выбранным врачом и фильтрами (`?id=…&s=dentist`)
+- Заметки, приблизительные координаты и контакты в карточке
+- CI проверяет `data/doctors.json` по JSON Schema перед деплоем
 
 ## Быстрый старт
 
@@ -19,12 +20,20 @@ python3 -m http.server 8080
 
 Откройте http://localhost:8080
 
+Проверка данных:
+
+```bash
+pip install -r requirements.txt
+python3 scripts/validate.py
+```
+
 ## Структура
 
 ```
-data/doctors.json      # список врачей (главный файл для контрибуций)
+data/doctors.json      # каталог врачей (главный файл для контрибуций)
 data/specialties.json  # специальности и цвета маркеров
 data/schema.json       # JSON Schema
+js/                    # клиентское приложение
 scripts/validate.py    # проверка данных
 .github/workflows/     # validate + deploy на Pages
 ```
@@ -40,16 +49,12 @@ Workflow `.github/workflows/deploy.yml`:
 1. На каждый PR и push валидирует `doctors.json`
 2. На push в `main` публикует статику на GitHub Pages
 
-### Первый запуск (обязательно один раз)
-
-Откройте [Settings → Pages](https://github.com/mamedzavr/doctors_map/settings/pages):
-
-1. **Build and deployment → Source** → `GitHub Actions`
-2. Затем Actions → последний workflow на `main` → **Re-run failed jobs**  
-   (или сделайте пустой commit / merge в `main`)
-
 Сайт: https://mamedzavr.github.io/doctors_map/
+
+### Первый запуск Pages
+
+Settings → Pages → **Build and deployment → Source** → `GitHub Actions`.
 
 ## Дисклеймер
 
-Каталог собирается сообществом из публичных источников. Перед записью уточняйте актуальные часы, язык приёма и адрес у клиники. Это не медицинская рекомендация.
+Каталог собирается сообществом из публичных источников. Перед записью уточняйте часы, язык приёма и адрес у клиники. Это не медицинская рекомендация.

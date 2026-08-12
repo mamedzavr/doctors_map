@@ -4,13 +4,13 @@
 
 ## Самый простой способ
 
-1. Откройте [`data/doctors.json`](../data/doctors.json).
+1. Откройте [`data/doctors.json`](data/doctors.json).
 2. Скопируйте ближайший похожий объект врача.
-3. Заполните свои поля и добавьте его в массив `doctors`.
+3. Заполните поля и добавьте объект в массив `doctors`.
 4. Обновите `"updated"` в начале файла на сегодняшнюю дату (`YYYY-MM-DD`).
-5. Откройте Pull Request.
+5. Откройте pull request.
 
-CI проверит JSON по схеме. После мержа в `main` GitHub Actions выложит сайт на Pages.
+CI проверит JSON по схеме. После мержа в `main` сайт обновится на GitHub Pages.
 
 ## Шаблон записи
 
@@ -40,8 +40,8 @@ CI проверит JSON по схеме. После мержа в `main` GitHub
 ## Правила
 
 - `id` — латиница в kebab-case, уникальный.
-- `specialty` — ключ из [`data/specialties.json`](../data/specialties.json). Если нужной специальности нет, добавьте её туда же.
-- `languages` должен содержать `ru`, если врач реально принимает на русском (или с переводчиком/ассистентом).
+- `specialty` — ключ из [`data/specialties.json`](data/specialties.json). Если нужной специальности нет, добавьте её туда же.
+- `languages` должен содержать `ru`, если врач принимает на русском (или с переводчиком).
 - Нужен хотя бы один контакт: `phone`, `mobile` или `website`.
 - `lat` / `lng` — координаты кабинета. Можно взять из [OpenStreetMap](https://www.openstreetmap.org) или Google Maps (ПКМ → координаты).
 - `city` всегда `"Thessaloniki"`.
@@ -55,13 +55,8 @@ CI проверит JSON по схеме. После мержа в `main` GitHub
 ## Локальная проверка
 
 ```bash
-pip install jsonschema
+pip install -r requirements.txt
 python3 scripts/validate.py
-```
-
-Для локального просмотра карты:
-
-```bash
 python3 -m http.server 8080
 ```
 
